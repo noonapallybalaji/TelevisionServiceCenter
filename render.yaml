@@ -1,0 +1,64 @@
+# Render Blueprint: Television Service Center static website
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: Render Dashboard → New → Blueprint → select this repository.
+# Render builds the site and serves dist/ from its global CDN (static sites are free).
+
+services:
+  - type: web
+    runtime: static
+    name: television-service-center
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+
+    # Read at BUILD time (Vite bakes them into the static files).
+    # Change in Dashboard → Environment, then trigger a new deploy.
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Public URL for canonical links, Open Graph tags and sitemap.xml (no trailing slash).
+      - key: VITE_SITE_URL
+        value: https://televisionservicecenter.in
+      # Optional: booking form endpoint (e.g. https://formspree.io/f/xxxx).
+      # Not set here: add it in the Dashboard when you have one. Empty = WhatsApp hand-off.
+
+    # Rewrites run only when no file exists at the requested path, so they never
+    # override real pages (about.html, serives.html, Android-tv-service.html, ...).
+    routes:
+      # New extension-less booking URL → prerendered page.
+      - type: rewrite
+        source: /book-service
+        destination: /book-service/index.html
+      - type: rewrite
+        source: /book-service/
+        destination: /book-service/index.html
+      # Anything else that does not exist → custom "page not found" page.
+      # (Served with the page's noindex tag, so search engines will not index it.)
+      - type: rewrite
+        source: /*
+        destination: /404.html
+
+    headers:
+      # Hashed JS/CSS/font bundles never change: cache for a year.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # Optimised images: cache for 30 days.
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=2592000
+      # Basic security headers for every response.
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()

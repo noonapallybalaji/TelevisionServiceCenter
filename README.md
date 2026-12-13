@@ -190,10 +190,43 @@ Manrope is the only font.
 
 ## Deployment (static hosting)
 
+### Render (configured, recommended for this repo)
+
+The repository includes a [`render.yaml`](render.yaml) Blueprint, so Render picks up all settings automatically.
+
+1. Sign in at [dashboard.render.com](https://dashboard.render.com) and connect your GitHub account.
+2. Click **New → Blueprint**, select the `TelevisionServiceCenter` repository, then **Apply**.
+3. Render runs `npm ci && npm run build` with Node 20 and publishes `dist/` on its CDN. Static sites are free.
+4. Your site is live at `https://television-service-center.onrender.com` (or a similar address Render assigns).
+5. **Custom domain:** Settings → Custom Domains → add `televisionservicecenter.in` and `www.televisionservicecenter.in`,
+   then create the DNS records Render shows you at your domain registrar. HTTPS certificates are issued automatically.
+
+What `render.yaml` configures:
+
+| Setting | Value |
+|---|---|
+| Service | Static site, branch `main`, auto-deploy on every push |
+| Build / publish | `npm ci && npm run build` → `./dist` |
+| Node.js | 20 (`NODE_VERSION`, also `.node-version` and `engines` in `package.json`) |
+| Env vars | `VITE_SITE_URL=https://televisionservicecenter.in` |
+| Rewrites | `/book-service` → `/book-service/index.html`; any missing URL → `/404.html` |
+| Headers | 1-year immutable cache for `/assets/*`, 30-day cache for `/images/*`, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` |
+
+Notes:
+- Rewrites apply **only when no file exists** at the URL, so the real pages (`/about.html`, `/serives.html`,
+  `/Android-tv-service.html` …) are always served directly.
+- The catch-all shows the custom "page not found" page. That page carries a `noindex` tag, so search engines will not index missing URLs.
+- **Booking form endpoint:** when you have one, add `VITE_BOOKING_ENDPOINT` under the service's **Environment** tab, then
+  click **Manual Deploy → Deploy latest commit**. Vite reads it at build time, so a rebuild is required.
+- If the site domain is not `televisionservicecenter.in`, change `VITE_SITE_URL` the same way.
+
+### Other hosts
+
 Build with `npm run build` and upload `dist/`.
 
 | Host | Settings |
 |---|---|
+| **Render** | Use `render.yaml` (see above). |
 | **Netlify** | Build command `npm run build`, publish directory `dist`. Add env vars under Site settings → Environment variables. `404.html` is used automatically. |
 | **Vercel** | Framework preset "Other", build command `npm run build`, output directory `dist`. |
 | **Cloudflare Pages** | Build command `npm run build`, output directory `dist`. |
