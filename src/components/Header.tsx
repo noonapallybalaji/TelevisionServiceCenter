@@ -1,0 +1,236 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Icon } from './Icon';
+import { ButtonLink, Container } from './ui';
+import { SITE, LINKS } from '../config/site';
+import { SERVICES } from '../data/services';
+import { whatsappLink } from '../lib/whatsapp';
+
+const NAV = [
+  { to: '/', label: 'Home' },
+  { to: '/about.html', label: 'About' },
+  { to: '/serives.html', label: 'Services' },
+  { to: '/contact.html', label: 'Contact' },
+];
+
+export function Logo({ light = false }: { light?: boolean }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" className="shrink-0">
+        <rect width="40" height="40" rx="10" fill={light ? '#FFFFFF' : '#102B50'} />
+        <rect x="8" y="11" width="24" height="16" rx="2.5" fill="none" stroke={light ? '#102B50' : '#FFFFFF'} strokeWidth="2.6" />
+        <path d="M15 32h10" stroke={light ? '#102B50' : '#FFFFFF'} strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M16 19.5l3 3 5.5-5.5" fill="none" stroke="#1677E8" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="flex flex-col leading-none">
+        <span className={`text-[0.95rem] font-extrabold tracking-tight sm:text-base ${light ? 'text-white' : 'text-navy'}`}>Television</span>
+        <span className={`mt-0.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] ${light ? 'text-white/70' : 'text-muted'}`}>
+          Service Center
+        </span>
+      </span>
+    </span>
+  );
+}
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const dropdownRef = useRef<HTMLLIElement>(null);
+
+  // Close menus on route change
+  useEffect(() => {
+    setOpen(false);
+    setServicesOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Lock body scroll when the mobile menu is open; close on Escape
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  // Close the services dropdown on outside click
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setServicesOpen(false);
+    };
+    document.addEventListener('mousedown', onClick);
+    return () => document.removeEventListener('mousedown', onClick);
+  }, [servicesOpen]);
+
+  const isServicesActive = location.pathname === '/serives.html' || SERVICES.some((s) => s.path === location.pathname);
+
+  const linkCls = (active: boolean) =>
+    `rounded-lg px-3 py-2 text-[0.95rem] font-semibold transition-colors ${
+      active ? 'text-brand' : 'text-ink hover:text-brand'
+    }`;
+
+  return (
+    <header className={`sticky top-0 z-40 border-b bg-white transition-shadow ${scrolled ? 'border-line shadow-sm' : 'border-transparent'}`}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-navy focus:shadow">
+        Skip to content
+      </a>
+      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+        <Link to="/" aria-label={`${SITE.name}, home`} className="rounded-lg focus-visible:outline-brand">
+          <Logo />
+        </Link>
+
+        {/* Desktop navigation */}
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {NAV.map((item) =>
+              item.label === 'Services' ? (
+                <li key={item.to} className="relative" ref={dropdownRef}>
+                  <div className="flex items-center">
+                    <NavLink to={item.to} className={() => linkCls(isServicesActive) + ' pr-1'}>
+                      Services
+                    </NavLink>
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-controls="services-menu"
+                      aria-label="Show TV repair services"
+                      onClick={() => setServicesOpen((v) => !v)}
+                      className="rounded-md p-1 text-muted hover:text-brand"
+                    >
+                      <Icon name="chevronDown" size={16} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                  </div>
+                  {servicesOpen && (
+                    <div id="services-menu" className="absolute left-1/2 top-full z-50 mt-2 w-[30rem] -translate-x-1/2 rounded-2xl border border-line bg-white p-3 shadow-card-hover">
+                      <ul className="grid grid-cols-2 gap-1">
+                        {SERVICES.map((s) => (
+                          <li key={s.id}>
+                            <Link to={s.path} className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-surface">
+                              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand">
+                                <Icon name={s.icon} size={18} />
+                              </span>
+                              <span className="text-sm font-bold text-ink">{s.name}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link to="/serives.html" className="mt-2 flex items-center justify-between rounded-xl bg-surface px-4 py-3 text-sm font-bold text-navy hover:bg-brand-50">
+                        View all services <Icon name="arrowRight" size={16} />
+                      </Link>
+                    </div>
+                  )}
+                </li>
+              ) : (
+                <li key={item.to}>
+                  <NavLink to={item.to} end className={({ isActive }) => linkCls(isActive || (item.to === '/' && location.pathname === '/index.html'))}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          <a href={LINKS.tel} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-navy hover:bg-surface">
+            <Icon name="phone" size={18} className="text-brand" />
+            {SITE.phoneDisplay}
+          </a>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with us on WhatsApp"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-success-50 text-success-700 hover:bg-success hover:text-white"
+          >
+            <Icon name="whatsapp" size={20} />
+          </a>
+          <ButtonLink href="/book-service" size="sm" className="!h-11 px-5">
+            Book a Service
+          </ButtonLink>
+        </div>
+
+        {/* Mobile actions */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <a href={LINKS.tel} aria-label={`Call ${SITE.phoneDisplay}`} className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand">
+            <Icon name="phone" size={20} />
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-navy hover:bg-surface"
+          >
+            <Icon name={open ? 'x' : 'menu'} size={24} />
+          </button>
+        </div>
+      </Container>
+
+      {/* Mobile menu */}
+      {open && (
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-white lg:hidden">
+          <nav aria-label="Mobile" className="px-4 pb-28 pt-4 sm:px-6">
+            <ul className="space-y-1">
+              {NAV.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end
+                    className={({ isActive }) =>
+                      `flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-bold ${isActive ? 'bg-brand-50 text-brand' : 'text-ink hover:bg-surface'}`
+                    }
+                  >
+                    {item.label}
+                    <Icon name="chevronRight" size={18} className="text-muted" />
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <p className="mb-2 mt-6 px-4 text-xs font-bold uppercase tracking-[0.14em] text-muted">TV repair services</p>
+            <ul className="grid grid-cols-2 gap-2">
+              {SERVICES.map((s) => (
+                <li key={s.id}>
+                  <Link to={s.path} className="flex items-center gap-2 rounded-xl border border-line px-3 py-3 text-sm font-semibold text-ink hover:border-brand/40">
+                    <Icon name={s.icon} size={16} className="shrink-0 text-brand" />
+                    {s.shortName}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 grid gap-3">
+              <ButtonLink href="/book-service" size="lg" icon="calendar">
+                Book a Service
+              </ButtonLink>
+              <div className="grid grid-cols-2 gap-3">
+                <ButtonLink href={LINKS.tel} variant="outline" icon="phone">
+                  Call Now
+                </ButtonLink>
+                <ButtonLink href={whatsappLink()} variant="whatsapp" icon="whatsapp">
+                  WhatsApp
+                </ButtonLink>
+              </div>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
