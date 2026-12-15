@@ -18,6 +18,26 @@ to optimised AVIF/WebP/JPEG files in `public/images/` by `npm run images`. Nothi
 | android-tv-apps | https://unsplash.com/photos/qDLLP0yP7FU | Nicolas J Leclercq (Unsplash) | Unsplash License |
 | oled-tv-living-room | https://unsplash.com/photos/vbPICMc4KCg | Caroline Badran (Unsplash) | Unsplash License |
 
+### Supplied by the business (from its existing website, authorisedtvrepair.com)
+
+Reused at the owner's request. **Please confirm you hold the rights to these images.** For example, the
+file name of `technician-tv-board` (`TV-Repair-Centre-in-Mumbai.webp`) suggests it may have come from another
+business's website. Replace any image you cannot confirm.
+
+| Output name | Original file |
+|---|---|
+| technician-tv-shop | images/services/63.avif |
+| technician-tv-board | images/services/TV-Repair-Centre-in-Mumbai.webp |
+| technician-screwdriver | images/home/Genuine Parts.jpg |
+| page-hero-pcb | images/breadcrumb-bg.jpg |
+| soldering-station | images/banner/3.jpg |
+| cta-pattern.png | images/cta-bg.png |
+| brands/*.png, brands/*.webp | images/brands/* (Samsung, Sony, Panasonic, Xiaomi, OnePlus, TCL, Toshiba, Vu) |
+
+The brand logos are trademarks of their owners. They are shown with a disclaimer that they only indicate the
+brands repaired and imply no affiliation or authorisation. LG is shown as plain text because no LG logo was
+available on the existing site.
+
 Both licenses allow free commercial use without attribution. Credits are kept here as good practice.
 Before launch, open each source page once to confirm the license is still shown.
 

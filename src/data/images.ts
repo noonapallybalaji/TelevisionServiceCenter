@@ -12,7 +12,13 @@ export type ImageKey =
   | 'led-tv-living-room'
   | 'smart-tv-remote'
   | 'android-tv-apps'
-  | 'oled-tv-living-room';
+  | 'oled-tv-living-room'
+  | 'hero-wide'
+  | 'page-hero-pcb'
+  | 'technician-tv-shop'
+  | 'technician-tv-board'
+  | 'technician-screwdriver'
+  | 'soldering-station';
 
 export interface ImageMeta {
   widths: number[];
@@ -103,5 +109,41 @@ export const IMAGES: Record<ImageKey, ImageMeta> = {
     aspect: 4 / 3,
     fallback: 800,
     alt: 'Slim wall-mounted TV in a modern, minimal living room',
+  },
+  'hero-wide': {
+    widths: [768, 1280, 1800],
+    aspect: 16 / 9,
+    fallback: 1800,
+    alt: 'Technician repairing the power supply board inside an opened flat-screen TV',
+  },
+  'page-hero-pcb': {
+    widths: [768, 1280, 1920],
+    aspect: 16 / 7,
+    fallback: 1920,
+    alt: '',
+  },
+  'technician-tv-shop': {
+    widths: [480, 720],
+    aspect: 4 / 3,
+    fallback: 720,
+    alt: 'Technician repairing an opened flat-screen TV at a repair workbench',
+  },
+  'technician-tv-board': {
+    widths: [480, 800, 1076],
+    aspect: 4 / 3,
+    fallback: 1076,
+    alt: 'Technician wearing safety glasses repairing the circuit board of a TV panel',
+  },
+  'technician-screwdriver': {
+    widths: [480, 800, 1200],
+    aspect: 4 / 3,
+    fallback: 1200,
+    alt: 'Technician in gloves carefully unscrewing an electronic device chassis',
+  },
+  'soldering-station': {
+    widths: [480],
+    aspect: 4 / 3,
+    fallback: 480,
+    alt: 'Soldering iron and test equipment being used on a circuit board',
   },
 };

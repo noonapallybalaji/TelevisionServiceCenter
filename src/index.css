@@ -18,7 +18,7 @@
     @apply bg-brand/20;
   }
   :focus-visible {
-    outline: 2px solid #1677e8;
+    outline: 2px solid #cf201d;
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -39,7 +39,7 @@
   }
   .prose-legal p,
   .prose-legal li {
-    @apply leading-relaxed text-[#3b4757];
+    @apply leading-relaxed text-[#444];
   }
   .prose-legal p {
     @apply mt-3;

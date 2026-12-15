@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from './Icon';
 import { ArrowLink, ButtonLink, Container, IconBadge, Picture } from './ui';
@@ -6,25 +6,53 @@ import { SITE, LINKS } from '../config/site';
 import type { FaqItem, Service } from '../data/services';
 import type { Problem } from '../data/content';
 import type { ImageKey } from '../data/images';
-import { STEPS } from '../data/content';
+import { BRANDS, BRAND_DISCLAIMER, STEPS } from '../data/content';
 import { whatsappLink } from '../lib/whatsapp';
 
 /* --------------------------- Floating / sticky CTAs -------------------------- */
 
 export function FloatingWhatsApp() {
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
-    <a
-      href={whatsappLink()}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Television Service Center on WhatsApp"
-      className="group fixed bottom-6 right-6 z-30 hidden items-center gap-2 rounded-full bg-success p-3.5 text-white shadow-float transition hover:bg-success-700 md:flex"
-    >
-      <Icon name="whatsapp" size={28} />
-      <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold transition-all duration-200 group-hover:max-w-[8rem] group-hover:pr-1">
-        WhatsApp us
-      </span>
-    </a>
+    <>
+      {/* Round call / WhatsApp buttons on the right edge (tablet & desktop) */}
+      <div className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 md:flex">
+        <a
+          href={LINKS.tel}
+          aria-label={`Call Television Service Center on ${SITE.phoneDisplay}`}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand shadow-circle ring-1 ring-black/5 transition hover:scale-105"
+        >
+          <Icon name="phone" size={22} />
+        </a>
+        <a
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with Television Service Center on WhatsApp"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-success shadow-circle ring-1 ring-black/5 transition hover:scale-105"
+        >
+          <Icon name="whatsapp" size={24} />
+        </a>
+      </div>
+      {/* Scroll to top */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        tabIndex={showTop ? 0 : -1}
+        className={`fixed bottom-[5.25rem] right-4 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white shadow-float transition md:bottom-6 ${
+          showTop ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      >
+        <Icon name="chevronDown" size={22} className="rotate-180" />
+      </button>
+    </>
   );
 }
 
@@ -68,10 +96,10 @@ export interface Crumb {
   to?: string;
 }
 
-export function Breadcrumbs({ items, dark = true }: { items: Crumb[]; dark?: boolean }) {
+export function Breadcrumbs({ items, dark = true, center = false }: { items: Crumb[]; dark?: boolean; center?: boolean }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-5">
-      <ol className={`flex flex-wrap items-center gap-1.5 text-sm ${dark ? 'text-white/65' : 'text-muted'}`}>
+      <ol className={`flex flex-wrap items-center gap-1.5 text-sm ${center ? 'justify-center' : ''} ${dark ? 'text-white/70' : 'text-muted'}`}>
         {items.map((c, i) => (
           <li key={c.label} className="flex items-center gap-1.5">
             {i > 0 && <Icon name="chevronRight" size={14} className="opacity-60" />}
@@ -98,8 +126,8 @@ export function PageHero({
   eyebrow,
   title,
   text,
-  image,
-  imageAlt,
+  image = 'page-hero-pcb',
+  imageAlt = '',
   actions,
   children,
 }: {
@@ -113,42 +141,90 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-3xl" />
-      <Container className={`relative py-12 md:py-16 ${image ? 'lg:py-16' : 'lg:py-20'}`}>
-        <div className={image ? 'grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]' : 'max-w-3xl'}>
-          <div>
-            <Breadcrumbs items={crumbs} />
-            {eyebrow && <p className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-100">{eyebrow}</p>}
-            <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-[3rem]">{title}</h1>
-            {text && <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">{text}</p>}
-            {actions && <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>}
-            {children}
-          </div>
-          {image && (
-            <div className="relative">
-              <Picture
-                image={image}
-                alt={imageAlt}
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="block overflow-hidden rounded-2xl ring-1 ring-white/10"
-                imgClassName="aspect-[4/3] h-full w-full object-cover"
-              />
-            </div>
-          )}
+    <section className="relative isolate overflow-hidden bg-navy text-white">
+      <Picture
+        image={image}
+        alt={imageAlt}
+        priority
+        sizes="100vw"
+        className="absolute inset-0 -z-20 block"
+        imgClassName="h-full w-full object-cover"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70" />
+      <Container className="relative py-14 text-center md:py-20 lg:py-24">
+        <div className="mx-auto max-w-3xl">
+          <Breadcrumbs items={crumbs} center />
+          {eyebrow && <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-100">{eyebrow}</p>}
+          <h1 className="text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[3rem]">{title}</h1>
+          <span aria-hidden="true" className="mx-auto mt-4 block h-[3px] w-16 rounded bg-brand" />
+          {text && <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">{text}</p>}
+          {actions && <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">{actions}</div>}
+          {children}
         </div>
       </Container>
     </section>
   );
 }
 
+/* -------------------------------- Brand strip ------------------------------- */
+
+function BrandLogo({ b, decorative = false }: { b: (typeof BRANDS)[number]; decorative?: boolean }) {
+  return (
+    <li className="flex h-16 w-36 shrink-0 items-center justify-center px-3 sm:w-44">
+      {b.logo ? (
+        <picture className="flex h-full w-full items-center justify-center">
+          <source type="image/webp" srcSet={`/images/brands/${b.logo}.webp`} />
+          <img
+            src={`/images/brands/${b.logo}.png`}
+            alt={decorative ? '' : `${b.name} logo`}
+            width={b.width}
+            height={b.height}
+            loading="eager"
+            decoding="async"
+            className="h-auto max-h-11 w-auto max-w-full object-contain"
+          />
+        </picture>
+      ) : (
+        <span className="text-3xl font-extrabold tracking-tight text-[#5a5a5a]">{b.name}</span>
+      )}
+    </li>
+  );
+}
+
+/** Auto-scrolling row of brand logos (static, wrapped grid when reduced motion is preferred). */
+export function BrandStrip() {
+  return (
+    <div>
+      <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:[mask-image:none]">
+        {/* One track holding two identical rows; moving it by -50% loops seamlessly. */}
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
+          <ul className="flex items-center motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
+            {BRANDS.map((b) => (
+              <BrandLogo key={b.name} b={b} />
+            ))}
+          </ul>
+          <ul aria-hidden="true" className="flex items-center motion-reduce:hidden">
+            {BRANDS.map((b) => (
+              <BrandLogo key={b.name} b={b} decorative />
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="mx-auto mt-4 max-w-3xl text-center text-[0.7rem] leading-relaxed text-muted/80">{BRAND_DISCLAIMER}</p>
+    </div>
+  );
+}
+
 /* ---------------------------------- Cards ---------------------------------- */
 
-export function ServiceCard({ service, headingLevel = 3 }: { service: Service; headingLevel?: 2 | 3 }) {
+export function ServiceCard({ service, headingLevel = 3, dark = false }: { service: Service; headingLevel?: 2 | 3; dark?: boolean }) {
   const H = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
+    <article
+      className={`group relative flex flex-col overflow-hidden rounded-md transition duration-200 hover:-translate-y-0.5 ${
+        dark ? 'bg-navy-700 hover:bg-[#332d2d]' : 'border border-line bg-white shadow-card hover:shadow-card-hover'
+      }`}
+    >
       <div className="relative overflow-hidden">
         <Picture
           image={service.image}
@@ -156,18 +232,18 @@ export function ServiceCard({ service, headingLevel = 3 }: { service: Service; h
           sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
           imgClassName="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
-        <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/95 text-brand shadow-sm">
+      </div>
+      <div className="relative flex flex-1 flex-col p-5 pt-8">
+        <span className="absolute -top-6 left-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow-circle">
           <Icon name={service.icon} size={18} />
         </span>
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <H className="text-lg font-extrabold text-ink">
+        <H className={`text-lg font-bold ${dark ? 'text-brand-100' : 'text-ink'}`}>
           <Link to={service.path} className="after:absolute after:inset-0 focus-visible:outline-none">
             {service.name}
           </Link>
         </H>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{service.cardText}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand">
+        <p className={`mt-2 flex-1 text-sm leading-relaxed ${dark ? 'text-white/75' : 'text-muted'}`}>{service.cardText}</p>
+        <span className={`mt-4 inline-flex items-center gap-1.5 text-sm font-bold ${dark ? 'text-white' : 'text-brand'}`}>
           Learn more <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
@@ -177,10 +253,12 @@ export function ServiceCard({ service, headingLevel = 3 }: { service: Service; h
 
 export function ProblemCard({ problem }: { problem: Problem }) {
   return (
-    <article className="group relative flex gap-4 rounded-2xl border border-line bg-white p-5 shadow-card transition hover:border-brand/30 hover:shadow-card-hover sm:flex-col">
-      <IconBadge name={problem.icon} />
+    <article className="group relative flex gap-4 rounded-sm border-[3px] border-lavender bg-white p-5 transition hover:border-brand/25 hover:shadow-card-hover md:p-6 lg:flex-col">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-circle transition group-hover:bg-brand group-hover:text-white">
+        <Icon name={problem.icon} size={24} />
+      </span>
       <div className="flex flex-1 flex-col">
-        <h3 className="font-extrabold leading-snug text-ink">
+        <h3 className="text-[1.05rem] font-bold leading-snug text-ink">
           <Link to={problem.href} className="after:absolute after:inset-0 focus-visible:outline-none">
             {problem.title}
           </Link>
@@ -213,7 +291,7 @@ export function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqItem[]; def
   const [open, setOpen] = useState<number | null>(defaultOpen);
   const baseId = useId();
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+    <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-white shadow-card">
       {items.map((item, i) => {
         const isOpen = open === i;
         const btnId = `${baseId}-q${i}`;
@@ -227,11 +305,11 @@ export function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqItem[]; def
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-ink hover:bg-surface md:px-6 md:py-5"
+                className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold hover:bg-surface md:px-6 md:py-5 ${isOpen ? 'text-brand' : 'text-ink'}`}
               >
                 <span>{item.q}</span>
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition ${isOpen ? 'rotate-180 bg-brand text-white' : 'bg-surface text-navy'}`}
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition ${isOpen ? 'rotate-180 bg-brand text-white' : 'bg-surface text-ink'}`}
                 >
                   <Icon name="chevronDown" size={18} />
                 </span>
@@ -253,10 +331,10 @@ export function HowItWorks({ compact = false }: { compact?: boolean }) {
   return (
     <ol className={`grid gap-4 sm:grid-cols-2 ${compact ? 'lg:grid-cols-5' : 'lg:grid-cols-5'}`}>
       {STEPS.map((step, i) => (
-        <li key={step.title} className="relative rounded-2xl border border-line bg-white p-5 shadow-card">
+        <li key={step.title} className="relative rounded-lg border border-line bg-white p-5 shadow-card">
           <div className="mb-4 flex items-center justify-between">
             <IconBadge name={step.icon} size="sm" />
-            <span className="text-3xl font-extrabold leading-none text-line" aria-hidden="true">
+            <span className="text-3xl font-extrabold leading-none text-brand/15" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
           </div>
@@ -283,28 +361,27 @@ export function CtaBanner({
   waMessage?: string;
 }) {
   return (
-    <section aria-labelledby="cta-title" className="py-14 md:py-20">
-      <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-10 text-white sm:px-10 md:py-14 lg:px-14">
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl" />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
-            <div>
-              <h2 id="cta-title" className="text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-3xl md:text-4xl">
-                {title}
-              </h2>
-              <p className="mt-3 max-w-xl text-white/75 md:text-lg">{text}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-              <ButtonLink href={LINKS.tel} variant="light" size="lg" icon="phone">
-                Call Now
-              </ButtonLink>
-              <ButtonLink href={whatsappLink(waMessage)} variant="whatsapp" size="lg" icon="whatsapp">
-                WhatsApp Us
-              </ButtonLink>
-              <ButtonLink href="/book-service" variant="primary" size="lg" icon="calendar">
-                Book a Service
-              </ButtonLink>
-            </div>
+    <section
+      aria-labelledby="cta-title"
+      className="bg-navy-900 bg-[length:180px] text-white"
+      style={{ backgroundImage: 'url(/images/cta-pattern.png)' }}
+    >
+      <Container className="py-12 md:py-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr_auto] lg:gap-10">
+          <h2 id="cta-title" className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-3xl">
+            {title}
+          </h2>
+          <p className="max-w-xl text-white/80">{text}</p>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            <ButtonLink href="/book-service" variant="primary" size="lg" icon="calendar">
+              Book a Service
+            </ButtonLink>
+            <ButtonLink href={LINKS.tel} variant="light" size="lg" icon="phone">
+              Call Now
+            </ButtonLink>
+            <ButtonLink href={whatsappLink(waMessage)} variant="whatsapp" size="lg" icon="whatsapp">
+              WhatsApp Us
+            </ButtonLink>
           </div>
         </div>
       </Container>
@@ -327,7 +404,7 @@ export function ContactOptions({ layout = 'stack' }: { layout?: 'stack' | 'grid'
           <a
             href={it.href}
             {...(it.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-card transition hover:border-brand/30 hover:shadow-card-hover"
+            className="flex items-center gap-4 rounded-lg border border-line bg-white p-4 shadow-card transition hover:border-brand/30 hover:shadow-card-hover"
           >
             <IconBadge name={it.icon} tone={it.tone} />
             <span className="min-w-0">

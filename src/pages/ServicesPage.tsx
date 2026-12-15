@@ -26,7 +26,7 @@ export default function ServicesPage() {
           </>
         }
       >
-        <nav aria-label="Jump to a service" className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label="Jump to a service" className="mt-8 flex flex-wrap justify-center gap-2">
           {SERVICES.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white ring-1 ring-inset ring-white/15 hover:bg-white/20">
               {s.shortName}
@@ -40,7 +40,7 @@ export default function ServicesPage() {
           <ul className="grid gap-5 md:grid-cols-2">
             {SERVICES.map((s) => (
               <li key={s.id} id={s.id} className="scroll-mt-24">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition hover:shadow-card-hover sm:flex-row">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white shadow-card transition hover:shadow-card-hover sm:flex-row">
                   <Picture
                     image={s.image}
                     alt={s.imageAlt}
@@ -81,7 +81,8 @@ export default function ServicesPage() {
         <SectionHeading
           id="problems-title"
           eyebrow="Start with the symptom"
-          title="Not sure which service you need?"
+          title="Not Sure Which Service You Need?"
+          highlight="You Need?"
           text="Pick the problem you are seeing, or simply describe it to us when you book."
         />
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -92,7 +93,7 @@ export default function ServicesPage() {
       </Section>
 
       <Section labelledBy="help-title">
-        <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-line bg-white shadow-card lg:grid-cols-2">
+        <div className="grid items-center gap-8 overflow-hidden rounded-xl border border-line bg-white shadow-card lg:grid-cols-2">
           <Picture image="diagnostic-testing" sizes="(min-width: 1024px) 40vw, 100vw" className="block h-full" imgClassName="aspect-[16/10] h-full w-full object-cover" />
           <div className="p-6 pt-0 md:p-10 lg:pl-0">
             <h2 id="help-title" className="text-2xl font-extrabold tracking-tight text-ink md:text-3xl">

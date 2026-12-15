@@ -91,7 +91,7 @@ function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border border-success/30 bg-success-50 p-6 text-center md:p-8" role="status">
+      <div className="rounded-lg border border-success/30 bg-success-50 p-6 text-center md:p-8" role="status">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success text-white">
           <Icon name="check" size={28} />
         </span>
@@ -245,7 +245,7 @@ export default function ContactPage() {
               <ContactOptions />
             </div>
             <ul className="mt-3 space-y-3">
-              <li className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-card">
+              <li className="flex items-center gap-4 rounded-lg border border-line bg-white p-4 shadow-card">
                 <IconBadge name="mapPin" />
                 <span>
                   <span className="block text-xs font-bold uppercase tracking-[0.1em] text-muted">Location</span>
@@ -254,7 +254,7 @@ export default function ContactPage() {
                   </span>
                 </span>
               </li>
-              <li className="flex items-start gap-4 rounded-2xl border border-line bg-white p-4 shadow-card">
+              <li className="flex items-start gap-4 rounded-lg border border-line bg-white p-4 shadow-card">
                 <IconBadge name="clock" />
                 <span>
                   <span className="block text-xs font-bold uppercase tracking-[0.1em] text-muted">Availability</span>
@@ -268,7 +268,7 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-line bg-white p-6 shadow-card md:p-8">
+          <div className="rounded-xl border border-line bg-white p-6 shadow-card md:p-8">
             <h2 className="text-2xl font-extrabold tracking-tight text-ink">Send us a message</h2>
             <p className="mb-6 mt-2 text-muted">
               Want to book a repair?{' '}

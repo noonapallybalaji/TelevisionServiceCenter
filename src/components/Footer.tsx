@@ -17,7 +17,7 @@ const QUICK_LINKS = [
 export function Footer() {
   const year = import.meta.env.VITE_BUILD_YEAR;
   return (
-    <footer className="bg-navy-900 text-white/75">
+    <footer className="bg-navy-900 text-white/70">
       <Container className="py-14 md:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.7fr_0.9fr_1.35fr]">
           <div>
@@ -28,7 +28,7 @@ export function Footer() {
               TV repair services in {SITE.locality} for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs.
             </p>
             <div className="mt-5 flex gap-2">
-              <a href={LINKS.tel} aria-label="Call us" className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-brand">
+              <a href={LINKS.tel} aria-label="Call us" className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(207,32,29,0.35)] hover:bg-brand-700">
                 <Icon name="phone" size={18} />
               </a>
               <a
@@ -36,18 +36,18 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp us"
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-success"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(207,32,29,0.35)] hover:bg-success"
               >
                 <Icon name="whatsapp" size={18} />
               </a>
-              <a href={LINKS.mail} aria-label="Email us" className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-brand">
+              <a href={LINKS.mail} aria-label="Email us" className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(207,32,29,0.35)] hover:bg-brand-700">
                 <Icon name="mail" size={18} />
               </a>
             </div>
           </div>
 
           <nav aria-label="Quick links">
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-white">Quick Links</h2>
+            <h2 className="text-base font-bold text-white after:mt-2.5 after:block after:h-[2px] after:w-8 after:bg-brand">Quick Links</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {QUICK_LINKS.map((l) => (
                 <li key={l.to}>
@@ -60,7 +60,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="TV repair services">
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-white">Our Services</h2>
+            <h2 className="text-base font-bold text-white after:mt-2.5 after:block after:h-[2px] after:w-8 after:bg-brand">Our Services</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:grid-cols-1">
               {SERVICES.map((s) => (
                 <li key={s.id}>
@@ -73,26 +73,26 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-white">Contact</h2>
+            <h2 className="text-base font-bold text-white after:mt-2.5 after:block after:h-[2px] after:w-8 after:bg-brand">Contact</h2>
             <ul className="mt-4 space-y-4 text-sm">
               <li>
                 <a href={LINKS.tel} className="flex items-start gap-3 hover:text-white">
-                  <Icon name="phone" size={18} className="mt-0.5 shrink-0 text-brand-100" />
+                  <Icon name="phone" size={18} className="mt-0.5 shrink-0 text-brand" />
                   {SITE.phoneDisplay}
                 </a>
               </li>
               <li>
                 <a href={LINKS.mail} className="flex items-start gap-3 hover:text-white [overflow-wrap:anywhere]">
-                  <Icon name="mail" size={18} className="mt-0.5 shrink-0 text-brand-100" />
+                  <Icon name="mail" size={18} className="mt-0.5 shrink-0 text-brand" />
                   {SITE.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Icon name="mapPin" size={18} className="mt-0.5 shrink-0 text-brand-100" />
+                <Icon name="mapPin" size={18} className="mt-0.5 shrink-0 text-brand" />
                 {SITE.locality}, {SITE.region}, {SITE.country}
               </li>
               <li className="flex items-start gap-3">
-                <Icon name="clock" size={18} className="mt-0.5 shrink-0 text-brand-100" />
+                <Icon name="clock" size={18} className="mt-0.5 shrink-0 text-brand" />
                 <span>
                   Enquiries: {SITE.advertisedAvailability}
                   <span className="block text-xs text-white/55">Appointment times are confirmed by our team.</span>

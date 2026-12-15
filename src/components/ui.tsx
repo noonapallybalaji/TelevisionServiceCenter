@@ -27,45 +27,63 @@ export function Section({
   );
 }
 
+/**
+ * Centred section heading in the "Our <red>Expertise</red>" style with a red divider.
+ * The last word is highlighted in red unless `highlight` names the words to colour.
+ */
 export function SectionHeading({
   id,
   eyebrow,
   title,
+  highlight,
   text,
-  align = 'left',
+  align = 'center',
   action,
   dark = false,
 }: {
   id?: string;
   eyebrow?: string;
   title: string;
+  highlight?: string;
   text?: string;
   align?: 'left' | 'center';
   action?: ReactNode;
   dark?: boolean;
 }) {
   const centered = align === 'center';
+  let lead = title;
+  let accent = '';
+  if (highlight && title.includes(highlight)) {
+    const i = title.lastIndexOf(highlight);
+    lead = title.slice(0, i);
+    accent = highlight;
+    const tail = title.slice(i + highlight.length);
+    if (tail) accent += tail;
+  } else {
+    const i = title.lastIndexOf(' ');
+    if (i > 0) {
+      lead = title.slice(0, i + 1);
+      accent = title.slice(i + 1);
+    }
+  }
   return (
-    <div
-      className={`mb-8 flex flex-col gap-4 md:mb-10 ${
-        centered ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'
-      }`}
-    >
-      <div className={centered ? 'max-w-2xl' : 'max-w-2xl'}>
+    <div className={`mb-9 flex flex-col gap-4 md:mb-12 ${centered ? 'items-center text-center' : 'items-start text-left'}`}>
+      <div className={centered ? 'max-w-3xl' : 'max-w-2xl'}>
         {eyebrow && (
-          <p className={`mb-2 text-sm font-bold uppercase tracking-[0.12em] ${dark ? 'text-brand-100' : 'text-brand'}`}>
-            {eyebrow}
-          </p>
+          <p className={`mb-2 text-xs font-bold uppercase tracking-[0.16em] ${dark ? 'text-brand-100' : 'text-brand'}`}>{eyebrow}</p>
         )}
         <h2
           id={id}
-          className={`text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-3xl md:text-[2.25rem] ${
-            dark ? 'text-white' : 'text-ink'
-          }`}
+          className={`text-[1.75rem] font-bold leading-tight tracking-tight sm:text-3xl md:text-[2.25rem] ${dark ? 'text-white' : 'text-ink'}`}
         >
-          {title}
+          {lead}
+          {accent && <span className={dark ? 'text-[#FF6B66]' : 'text-brand'}>{accent}</span>}
         </h2>
-        {text && <p className={`mt-3 text-base leading-relaxed md:text-lg ${dark ? 'text-white/75' : 'text-muted'}`}>{text}</p>}
+        <span aria-hidden="true" className={`mt-3 flex flex-col gap-[3px] ${centered ? 'items-center' : 'items-start'}`}>
+          <span className={`block h-[2px] w-14 rounded ${dark ? 'bg-[#FF6B66]' : 'bg-brand'}`} />
+          <span className={`block h-[2px] w-9 rounded ${dark ? 'bg-[#FF6B66]' : 'bg-brand'}`} />
+        </span>
+        {text && <p className={`mt-4 text-[0.95rem] leading-relaxed md:text-base ${dark ? 'text-white/75' : 'text-muted'}`}>{text}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -80,20 +98,20 @@ type Size = 'sm' | 'md' | 'lg';
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-brand text-white hover:bg-brand-700 shadow-sm shadow-brand/20',
   navy: 'bg-navy text-white hover:bg-navy-700',
-  outline: 'bg-white text-navy ring-1 ring-inset ring-line hover:ring-navy/30 hover:bg-surface',
+  outline: 'bg-white text-ink ring-1 ring-inset ring-[#d9d9d9] hover:ring-brand hover:text-brand',
   whatsapp: 'bg-success text-white hover:bg-success-700 shadow-sm shadow-success/20',
-  light: 'bg-white text-navy hover:bg-brand-50',
+  light: 'bg-white text-brand hover:bg-brand-50',
   ghostLight: 'bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/15',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-10 px-4 text-sm gap-2',
-  md: 'h-12 px-5 text-[0.95rem] gap-2',
-  lg: 'h-14 px-6 text-base gap-2.5',
+  sm: 'h-10 px-4 text-xs gap-2',
+  md: 'h-12 px-5 text-[0.8rem] gap-2',
+  lg: 'h-[3.25rem] px-6 text-sm gap-2.5',
 };
 
 export function buttonClasses(variant: Variant = 'primary', size: Size = 'md', extra = '') {
-  return `inline-flex items-center justify-center rounded-xl font-bold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
+  return `inline-flex items-center justify-center rounded-[4px] font-bold uppercase tracking-[0.06em] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
 }
 
 interface ButtonLinkProps {
@@ -199,12 +217,12 @@ export function Picture({
 
 export function IconBadge({ name, tone = 'brand', size = 'md' }: { name: IconName; tone?: 'brand' | 'success' | 'navy' | 'light'; size?: 'sm' | 'md' }) {
   const tones = {
-    brand: 'bg-brand-50 text-brand',
+    brand: 'bg-white text-brand shadow-circle',
     success: 'bg-success-50 text-success-700',
-    navy: 'bg-navy text-white',
+    navy: 'bg-brand text-white',
     light: 'bg-white/10 text-white',
   };
-  const dims = size === 'sm' ? 'h-10 w-10 rounded-lg' : 'h-12 w-12 rounded-xl';
+  const dims = size === 'sm' ? 'h-10 w-10 rounded-full' : 'h-12 w-12 rounded-full';
   return (
     <span className={`inline-flex shrink-0 items-center justify-center ${dims} ${tones[tone]}`}>
       <Icon name={name} size={size === 'sm' ? 20 : 22} />

@@ -29,6 +29,26 @@ const images = [
   ['smart-tv-remote', 'us-1560169897.jpg', 4 / 3, 'centre', [480, 800, 1200]],
   ['android-tv-apps', 'us-1593359677879.jpg', 4 / 3, 'centre', [480, 800, 1200]],
   ['oled-tv-living-room', 'us-1772475329856.jpg', 4 / 3, 'centre', [480, 800, 1200]],
+  // Wide, full-bleed hero backgrounds
+  ['hero-wide', 'px-38264252.jpg', 16 / 9, 'centre', [768, 1280, 1800]],
+  ['page-hero-pcb', 'atr-pcb-tweezers.jpg', 16 / 7, 'centre', [768, 1280, 1920]],
+  // Photos supplied from the business's existing website (authorisedtvrepair.com)
+  ['technician-tv-shop', 'atr-technician-tv-shop.avif', 4 / 3, 'centre', [480, 720]],
+  ['technician-tv-board', 'atr-technician-tv-board.webp', 4 / 3, 'centre', [480, 800, 1076]],
+  ['technician-screwdriver', 'atr-technician-screwdriver.jpg', 4 / 3, 'centre', [480, 800, 1200]],
+  ['soldering-station', 'atr-soldering-station.jpg', 4 / 3, 'centre', [480]],
+];
+
+// Brand logos: trim surrounding whitespace, fit into a uniform box, export PNG + WebP.
+const BRANDS = [
+  ['samsung', 'brands__Samsung_Logo.svg'],
+  ['sony', 'brands__sony-logo-png_seeklogo-129420.png'],
+  ['panasonic', 'brands__Panasonic-logo.png'],
+  ['xiaomi', 'brands__Xiaomi-logo.png'],
+  ['oneplus', 'brands__OnePlus_LU_Black_RGB.jpg'],
+  ['tcl', 'brands__tcl.png'],
+  ['toshiba', 'brands__Toshiba-Logo.png'],
+  ['vu', 'brands__Vu_Televisions.png'],
 ];
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -45,6 +65,18 @@ for (const [name, file, aspect, position, widths] of images) {
     }
   }
   console.log('✓', name);
+}
+
+fs.mkdirSync(path.join(OUT, 'brands'), { recursive: true });
+for (const [name, file] of BRANDS) {
+  // Flatten onto white first (sharp would otherwise trim before flattening transparent logos).
+  const flat = await sharp(path.join('assets-src/brands', file), { density: 300 }).flatten({ background: '#ffffff' }).png().toBuffer();
+  const trimmed = await sharp(flat).trim({ background: '#ffffff', threshold: name === 'vu' ? 70 : 25 }).toBuffer();
+  const boxed = sharp(trimmed).resize(320, 96, { fit: 'inside', withoutEnlargement: false });
+  await boxed.clone().png({ compressionLevel: 9 }).toFile(path.join(OUT, 'brands', `${name}.png`));
+  await boxed.clone().webp({ quality: 85 }).toFile(path.join(OUT, 'brands', `${name}.webp`));
+  const m = await sharp(path.join(OUT, 'brands', `${name}.png`)).metadata();
+  console.log('✓ brand', name, `${m.width}x${m.height}`);
 }
 
 // Open Graph share image (1200x630 JPEG)

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { Link, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Button, ButtonLink, Container, Notice } from '../components/ui';
-import { Breadcrumbs, ContactOptions } from '../components/blocks';
+import { ContactOptions, PageHero } from '../components/blocks';
 import { Field, FormSection, describedBy } from '../components/form';
 import { FORM_CONFIG, LINKS, SITE } from '../config/site';
 import { TV_TYPE_OPTIONS } from '../data/services';
@@ -43,7 +43,7 @@ const EMPTY: Values = {
 };
 
 /** Suggestions only; customers may type any brand. */
-const BRAND_SUGGESTIONS = ['Samsung', 'LG', 'Sony', 'Panasonic', 'Philips', 'TCL', 'Mi / Xiaomi', 'OnePlus', 'Vu', 'Hisense', 'Toshiba', 'Haier', 'Onida', 'Videocon', 'Micromax', 'Other'];
+const BRAND_SUGGESTIONS = ['Samsung', 'LG', 'Sony', 'Panasonic', 'Mi (Xiaomi)', 'OnePlus', 'TCL', 'Toshiba', 'Vu', 'Philips', 'Hisense', 'Haier', 'Other'];
 
 const FIELD_ORDER: (keyof Values | 'photo')[] = ['name', 'phone', 'brand', 'model', 'tvType', 'problem', 'locality', 'address', 'date', 'description', 'photo', 'consent'];
 
@@ -123,8 +123,10 @@ export default function BookServicePage() {
     setMaxDate(isoDate(90));
     const type = params.get('type');
     const problem = params.get('problem');
+    const brand = params.get('brand');
     setValues((v) => ({
       ...v,
+      brand: brand && brand.length <= 40 ? brand.replace(/[^\w\s()&.-]/g, '') : v.brand,
       tvType: type && TV_TYPE_OPTIONS.some((o) => o.value === type) ? type : v.tvType,
       problem: problem && PROBLEM_OPTIONS.some((o) => o.value === problem) ? problem : v.problem,
     }));
@@ -220,15 +222,13 @@ export default function BookServicePage() {
 
   return (
     <>
-      <section className="border-b border-line bg-surface">
-        <Container className="py-8 md:py-12">
-          <Breadcrumbs dark={false} items={[{ label: 'Home', to: '/' }, { label: 'Book a Service' }]} />
-          <h1 className="text-[2rem] font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">Book a TV Repair Service</h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Tell us about your TV and the problem. Our team will contact you to confirm the details and arrange the next step.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Book a Service' }]}
+        title="Book a TV Repair Service"
+        text="Tell us about your TV and the problem. Our team will contact you to confirm the details and arrange the next step."
+        image="technician-tv-board"
+        imageAlt=""
+      />
 
       <Container className="py-10 md:py-14">
         <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:gap-10 xl:grid-cols-[1fr_24rem]">
@@ -236,14 +236,14 @@ export default function BookServicePage() {
             {/* Result states */}
             <div ref={statusRef} tabIndex={-1} className="outline-none" aria-live="polite">
               {status === 'success' && (
-                <div className="mb-8 rounded-2xl border border-success/30 bg-success-50 p-6 md:p-8" role="status">
+                <div className="mb-8 rounded-lg border border-success/30 bg-success-50 p-6 md:p-8" role="status">
                   <div className="flex items-start gap-4">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-success text-white">
                       <Icon name="check" size={26} />
                     </span>
                     <div>
                       <h2 className="text-xl font-extrabold text-ink">Booking request received</h2>
-                      <p className="mt-1.5 leading-relaxed text-[#3b4757]">
+                      <p className="mt-1.5 leading-relaxed text-[#444]">
                         Thank you, {values.name.trim().split(' ')[0]}. Your request has been sent to our team. We will call you on{' '}
                         <strong>{normaliseIndianMobile(values.phone)}</strong> to confirm your appointment. Your preferred date (
                         {formatDate(values.date)}) is not confirmed until we speak with you.
@@ -261,14 +261,14 @@ export default function BookServicePage() {
                 </div>
               )}
               {status === 'handoff' && (
-                <div className="mb-8 rounded-2xl border border-brand-100 bg-brand-50 p-6 md:p-8" role="status">
+                <div className="mb-8 rounded-lg border border-brand-100 bg-brand-50 p-6 md:p-8" role="status">
                   <div className="flex items-start gap-4">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-success text-white">
                       <Icon name="whatsapp" size={26} />
                     </span>
                     <div>
                       <h2 className="text-xl font-extrabold text-ink">One last step: send your booking on WhatsApp</h2>
-                      <p className="mt-1.5 leading-relaxed text-[#3b4757]">
+                      <p className="mt-1.5 leading-relaxed text-[#444]">
                         We have opened WhatsApp with your booking details filled in. <strong>Your booking is only received once you press send</strong>{' '}
                         in WhatsApp.{photo ? ' Please attach your photo of the problem in the same chat.' : ''} If WhatsApp did not open, use
                         the button below or call us.
@@ -311,7 +311,7 @@ export default function BookServicePage() {
                 onSubmit={onSubmit}
                 aria-label="TV repair booking form"
                 aria-busy={submitting}
-                className="space-y-8 rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8"
+                className="space-y-8 rounded-xl border border-line bg-white p-5 shadow-card sm:p-8"
               >
                 <p className="text-sm text-muted">
                   Fields marked <span className="font-bold text-red-600">*</span> are required.
@@ -490,12 +490,12 @@ export default function BookServicePage() {
 
           {/* Sidebar */}
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start" aria-label="Booking help">
-            <div className="rounded-2xl border border-line bg-surface p-5">
+            <div className="rounded-lg border border-line bg-surface p-5">
               <h2 className="text-lg font-extrabold text-ink">Prefer to talk?</h2>
               <p className="mb-4 mt-1 text-sm text-muted">Call or message us directly to book.</p>
               <ContactOptions />
             </div>
-            <div className="rounded-2xl bg-navy p-5 text-white">
+            <div className="rounded-lg bg-navy p-5 text-white">
               <h2 className="text-lg font-extrabold">What happens next?</h2>
               <ol className="mt-4 space-y-4">
                 {[

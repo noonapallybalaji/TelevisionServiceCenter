@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { Header } from './Header';
+import { Header, TopBar } from './Header';
 import { Footer } from './Footer';
 import { FloatingWhatsApp, MobileContactBar } from './blocks';
 import { getPageMeta, absoluteUrl } from '../seo/meta';
@@ -44,6 +44,7 @@ export function Layout() {
   useHeadSync();
   return (
     <div className="flex min-h-screen flex-col">
+      <TopBar />
       <Header />
       <main id="main" className="flex-1 pb-[4.5rem] md:pb-0" tabIndex={-1}>
         <Outlet />

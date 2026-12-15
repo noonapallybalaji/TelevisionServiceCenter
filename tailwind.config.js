@@ -4,23 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: '#102B50', 900: '#0B1F3A', 800: '#102B50', 700: '#17396A', 600: '#1E4785' },
-        brand: { DEFAULT: '#1677E8', 600: '#1677E8', 700: '#0F63C7', 50: '#EAF3FE', 100: '#D3E6FD' },
-        surface: '#F4F7FB',
+        // Palette follows authorisedtvrepair.com: signature red + charcoal/black + white/light grey.
+        brand: { DEFAULT: '#CF201D', 600: '#CF201D', 700: '#AE1A17', 50: '#FDEEEE', 100: '#F9D4D3' },
+        // "navy" is kept as the token name for the dark tone used across components.
+        navy: { DEFAULT: '#1A1A1A', 900: '#07080B', 800: '#1A1A1A', 700: '#2B2626', 600: '#4E4747' },
+        surface: '#F7F7F7',
+        mist: '#ECF0F4',
         success: { DEFAULT: '#12A878', 700: '#0E8A62', 50: '#E7F7F1' },
-        ink: '#182230',
-        muted: '#64748B',
-        line: '#E2E8F0',
+        ink: '#222222',
+        muted: '#555555',
+        line: '#EBEBEB',
+        lavender: '#F3F3FF',
       },
       fontFamily: {
-        sans: ['"Manrope Variable"', 'Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Roboto Variable"', 'Roboto', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(16,43,80,0.04), 0 4px 14px rgba(16,43,80,0.06)',
-        'card-hover': '0 2px 4px rgba(16,43,80,0.05), 0 14px 32px rgba(16,43,80,0.12)',
-        float: '0 18px 40px -12px rgba(11,31,58,0.35)',
+        card: '0 0 1px rgba(0,0,0,0.08), 0 6px 22px rgba(0,0,0,0.05)',
+        'card-hover': '0 0 1px rgba(0,0,0,0.1), 0 16px 36px rgba(0,0,0,0.10)',
+        float: '0 14px 36px -10px rgba(0,0,0,0.35)',
+        circle: '0 6px 18px rgba(0,0,0,0.10)',
       },
       maxWidth: { content: '76rem' },
+      keyframes: {
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+      },
+      animation: { marquee: 'marquee 36s linear infinite' },
     },
   },
   plugins: [],

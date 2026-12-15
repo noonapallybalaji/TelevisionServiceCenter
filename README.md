@@ -169,16 +169,20 @@ Metadata lives in [`src/seo/meta.ts`](src/seo/meta.ts).
     └── entry-server.tsx        Render entry used by the prerender step
 ```
 
-**Design tokens** are in `tailwind.config.js`:
-- `navy` `#102B50`
-- `brand` `#1677E8`
-- `surface` `#F4F7FB`
-- `success` `#12A878`
-- `ink` `#182230`
-- `muted` `#64748B`
-- `line` `#E2E8F0`
+**Design tokens** are in `tailwind.config.js`. The palette follows the business's existing site, authorisedtvrepair.com:
+- `brand` red `#CF201D`
+- `navy` (dark tones) `#1A1A1A`, `#2B2626` and `#4E4747`, with footer black `#07080B`
+- `surface` `#F7F7F7`, `mist` (top bar) `#ECF0F4`
+- `ink` `#222222`, `muted` `#555555`, `line` `#EBEBEB`, `lavender` (card borders) `#F3F3FF`
+- `success` (WhatsApp) `#12A878`
 
-Manrope is the only font.
+The font is Roboto (self-hosted via `@fontsource-variable/roboto`). The design patterns also follow the reference:
+- top info bar
+- square uppercase buttons
+- centred "Our **Red**" headings with a red divider
+- full-width photo heroes with a dark overlay
+- a brand-logo strip, a charcoal services band, a black CTA band and footer
+- round call and WhatsApp buttons, plus a red back-to-top button
 
 ### Editing content
 

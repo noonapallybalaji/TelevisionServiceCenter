@@ -150,7 +150,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: 'Which brands do you support?',
-    a: 'We are asked to look at TVs from many different manufacturers. Please share your TV brand and model number when you contact us, and we will confirm whether we can help with your specific TV.',
+    a: 'We repair TVs from all major brands, including Samsung, LG, Sony, Panasonic, Mi (Xiaomi), OnePlus, TCL, Toshiba and Vu, as well as many other makes. Share your TV brand and model number when you contact us and we will confirm the details for your TV.',
   },
   {
     q: 'How can I book a repair?',
@@ -173,3 +173,19 @@ export const HOME_FAQS: FaqItem[] = [
     a: 'It depends on the fault and whether parts need to be sourced. Some issues can be resolved quickly, while others take longer. We will give you an expected timeline along with your estimate.',
   },
 ];
+
+/** TV brands the business repairs (as listed on its existing website, authorisedtvrepair.com). */
+export const BRANDS: { name: string; logo?: string; width?: number; height?: number }[] = [
+  { name: 'Samsung', logo: 'samsung', width: 289, height: 96 },
+  { name: 'Sony', logo: 'sony', width: 320, height: 56 },
+  { name: 'LG' },
+  { name: 'Panasonic', logo: 'panasonic', width: 320, height: 47 },
+  { name: 'Mi (Xiaomi)', logo: 'xiaomi', width: 320, height: 88 },
+  { name: 'OnePlus', logo: 'oneplus', width: 320, height: 73 },
+  { name: 'TCL', logo: 'tcl', width: 295, height: 96 },
+  { name: 'Toshiba', logo: 'toshiba', width: 320, height: 49 },
+  { name: 'Vu', logo: 'vu', width: 208, height: 96 },
+];
+
+export const BRAND_DISCLAIMER =
+  'Brand names and logos are trademarks of their respective owners. They are shown only to indicate the TV brands we repair and do not imply any affiliation with, or authorisation by, these manufacturers.';

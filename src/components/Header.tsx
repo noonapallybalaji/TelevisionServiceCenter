@@ -13,22 +13,65 @@ const NAV = [
   { to: '/contact.html', label: 'Contact' },
 ];
 
+/** Wordmark with a crossed-tools mark, styled after the red/charcoal brand palette. */
 export function Logo({ light = false }: { light?: boolean }) {
+  const red = '#CF201D';
   return (
     <span className="flex items-center gap-2.5">
       <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" className="shrink-0">
-        <rect width="40" height="40" rx="10" fill={light ? '#FFFFFF' : '#102B50'} />
-        <rect x="8" y="11" width="24" height="16" rx="2.5" fill="none" stroke={light ? '#102B50' : '#FFFFFF'} strokeWidth="2.6" />
-        <path d="M15 32h10" stroke={light ? '#102B50' : '#FFFFFF'} strokeWidth="2.6" strokeLinecap="round" />
-        <path d="M16 19.5l3 3 5.5-5.5" fill="none" stroke="#1677E8" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        {/* screwdriver */}
+        <path d="M9 31 22.5 17.5" stroke={red} strokeWidth="3.2" strokeLinecap="round" />
+        <path d="m22 18 6.5-6.5 2.8 2.8L24.8 20.8z" fill="none" stroke={red} strokeWidth="2.4" strokeLinejoin="round" />
+        {/* wrench */}
+        <path
+          d="M30.5 31 17 17.5m-3.2-1.3a5.5 5.5 0 0 1-6.6-7.4l3.4 3.4 2.9-.6.6-2.9-3.4-3.4a5.5 5.5 0 0 1 7.4 6.6"
+          fill="none"
+          stroke={light ? '#FFFFFF' : '#222222'}
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
+      <span className={`h-9 w-px ${light ? 'bg-white/30' : 'bg-[#cfcfcf]'}`} aria-hidden="true" />
       <span className="flex flex-col leading-none">
-        <span className={`text-[0.95rem] font-extrabold tracking-tight sm:text-base ${light ? 'text-white' : 'text-navy'}`}>Television</span>
-        <span className={`mt-0.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] ${light ? 'text-white/70' : 'text-muted'}`}>
+        <span className="text-[1.05rem] font-extrabold uppercase tracking-tight text-brand sm:text-[1.15rem]">Television</span>
+        <span className={`mt-1 text-[0.62rem] font-bold uppercase tracking-[0.2em] ${light ? 'text-white/80' : 'text-ink'}`}>
           Service Center
         </span>
       </span>
     </span>
+  );
+}
+
+/** Slim information bar above the header (desktop), as on the reference design. */
+export function TopBar() {
+  return (
+    <div className="hidden bg-mist text-[0.8rem] text-ink lg:block">
+      <Container className="flex h-9 items-center justify-between">
+        <ul className="flex items-center gap-6">
+          <li className="flex items-center gap-1.5">
+            <Icon name="mapPin" size={14} className="text-brand" />
+            {SITE.locality}, {SITE.region}
+          </li>
+          <li>
+            <a href={LINKS.tel} className="flex items-center gap-1.5 hover:text-brand">
+              <Icon name="phone" size={14} className="text-brand" />
+              {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={LINKS.mail} className="flex items-center gap-1.5 hover:text-brand">
+              <Icon name="mail" size={14} className="text-brand" />
+              {SITE.email}
+            </a>
+          </li>
+        </ul>
+        <p className="flex items-center gap-1.5">
+          <Icon name="clock" size={14} className="text-brand" />
+          Enquiries {SITE.advertisedAvailability}
+        </p>
+      </Container>
+    </div>
   );
 }
 
@@ -87,10 +130,10 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-40 border-b bg-white transition-shadow ${scrolled ? 'border-line shadow-sm' : 'border-transparent'}`}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-navy focus:shadow">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-ink focus:shadow">
         Skip to content
       </a>
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.75rem]">
         <Link to="/" aria-label={`${SITE.name}, home`} className="rounded-lg focus-visible:outline-brand">
           <Logo />
         </Link>
@@ -117,7 +160,7 @@ export function Header() {
                     </button>
                   </div>
                   {servicesOpen && (
-                    <div id="services-menu" className="absolute left-1/2 top-full z-50 mt-2 w-[30rem] -translate-x-1/2 rounded-2xl border border-line bg-white p-3 shadow-card-hover">
+                    <div id="services-menu" className="absolute left-1/2 top-full z-50 mt-2 w-[30rem] -translate-x-1/2 rounded-lg border border-line bg-white p-3 shadow-card-hover">
                       <ul className="grid grid-cols-2 gap-1">
                         {SERVICES.map((s) => (
                           <li key={s.id}>
@@ -148,7 +191,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <a href={LINKS.tel} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-navy hover:bg-surface">
+          <a href={LINKS.tel} className="flex items-center gap-2 rounded px-3 py-2 text-sm font-bold text-ink hover:text-brand">
             <Icon name="phone" size={18} className="text-brand" />
             {SITE.phoneDisplay}
           </a>
@@ -161,7 +204,7 @@ export function Header() {
           >
             <Icon name="whatsapp" size={20} />
           </a>
-          <ButtonLink href="/book-service" size="sm" className="!h-11 px-5">
+          <ButtonLink href="/book-service" size="sm" className="!h-11 px-6">
             Book a Service
           </ButtonLink>
         </div>

@@ -42,8 +42,8 @@ export default function AboutPage() {
       <Section labelledBy="who-title">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionHeading id="who-title" eyebrow="Who we are" title="A local TV repair service focused on you" />
-            <div className="space-y-4 text-base leading-relaxed text-[#3b4757] md:text-lg">
+            <SectionHeading id="who-title" eyebrow="Who we are" title="A Local TV Repair Service Focused on You" highlight="Focused on You" align="left" />
+            <div className="space-y-4 text-base leading-relaxed text-[#444] md:text-lg">
               <p>
                 A TV is often the centre of the home, so a fault can be frustrating. {SITE.name} helps households in and around{' '}
                 {SITE.locality} understand what has gone wrong with their TV and get it working again where repair is possible.
@@ -70,20 +70,20 @@ export default function AboutPage() {
             <Picture
               image="technician-tv-panel-tall"
               sizes="(min-width: 1024px) 28vw, 60vw"
-              className="col-span-3 block overflow-hidden rounded-2xl"
+              className="col-span-3 block overflow-hidden rounded-lg"
               imgClassName="aspect-[3/4] h-full w-full object-cover"
             />
             <div className="col-span-2 grid gap-3 md:gap-4">
               <Picture
                 image="repair-workstation"
                 sizes="(min-width: 1024px) 18vw, 40vw"
-                className="block overflow-hidden rounded-2xl"
+                className="block overflow-hidden rounded-lg"
                 imgClassName="h-full w-full object-cover"
               />
               <Picture
                 image="tv-mainboard-closeup"
                 sizes="(min-width: 1024px) 18vw, 40vw"
-                className="block overflow-hidden rounded-2xl"
+                className="block overflow-hidden rounded-lg"
                 imgClassName="h-full w-full object-cover"
               />
             </div>
@@ -95,12 +95,12 @@ export default function AboutPage() {
         <SectionHeading
           id="philosophy-title"
           eyebrow="Our service philosophy"
-          title="How we approach every repair"
+          title="Our Service Philosophy" highlight="Philosophy"
           text="Good repair work is about more than fixing a fault. It is about helping you make the right decision for your TV."
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map((p) => (
-            <li key={p.title} className="rounded-2xl border border-line bg-white p-6 shadow-card">
+            <li key={p.title} className="rounded-lg border border-line bg-white p-6 shadow-card">
               <IconBadge name={p.icon} />
               <h3 className="mt-4 text-lg font-extrabold text-ink">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
@@ -113,7 +113,7 @@ export default function AboutPage() {
         <SectionHeading
           id="process-title"
           eyebrow="Our approach to TV repair"
-          title="From enquiry to a tested TV"
+          title="Our Approach to TV Repair" highlight="TV Repair"
           text="A clear process keeps you informed and in control at every stage."
         />
         <HowItWorks />
@@ -125,7 +125,8 @@ export default function AboutPage() {
             <SectionHeading
               id="commit-title"
               eyebrow="Customer focused"
-              title="What you can expect from us"
+              title="What You Can Expect From Us" highlight="Expect From Us"
+              align="left"
               text="We aim to make TV repair straightforward and stress-free."
               dark
             />
@@ -148,7 +149,7 @@ export default function AboutPage() {
       </Section>
 
       <Section labelledBy="types-title">
-        <SectionHeading id="types-title" eyebrow="What we repair" title="TV types we work on" align="center" />
+        <SectionHeading id="types-title" eyebrow="What we repair" title="TV Types We Work On" highlight="We Work On" />
         <ul className="flex flex-wrap justify-center gap-3">
           {SERVICES.map((s) => (
             <li key={s.id}>

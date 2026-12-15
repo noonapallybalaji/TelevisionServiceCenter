@@ -30,7 +30,7 @@ export function LegalLayout({
         <div className="grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-14">
           <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted">On this page</p>
-            <ol className="space-y-1 rounded-2xl border border-line bg-surface p-3 text-sm">
+            <ol className="space-y-1 rounded-lg border border-line bg-surface p-3 text-sm">
               {sections.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="flex gap-2 rounded-lg px-2.5 py-1.5 font-semibold text-ink hover:bg-white hover:text-brand">

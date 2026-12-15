@@ -8,7 +8,7 @@ export default function NotFoundPage() {
   return (
     <Container className="py-16 md:py-24">
       <div className="mx-auto max-w-2xl text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-brand-50 text-brand">
           <Icon name="monitorOff" size={30} />
         </span>
         <p className="mt-6 text-sm font-bold uppercase tracking-[0.14em] text-brand">Error 404</p>
