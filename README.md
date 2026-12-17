@@ -136,7 +136,7 @@ To change the number or email, edit [`src/config/site.ts`](src/config/site.ts) a
   - Other pages: `BreadcrumbList`.
 - `sitemap.xml` (15 URLs) and `robots.txt` are generated on each build.
 - The site uses semantic landmarks, one `<h1>` per page, ordered headings, descriptive image `alt` text and internal links between related services.
-- Set `VITE_SITE_URL` if the production domain differs from `https://televisionservicecenter.in`.
+- Set `VITE_SITE_URL` if the production domain differs from `https://televisionservicescenter.in`.
 
 Metadata lives in [`src/seo/meta.ts`](src/seo/meta.ts).
 
@@ -202,7 +202,7 @@ The repository includes a [`render.yaml`](render.yaml) Blueprint, so Render pick
 2. Click **New → Blueprint**, select the `TelevisionServiceCenter` repository, then **Apply**.
 3. Render runs `npm ci && npm run build` with Node 20 and publishes `dist/` on its CDN. Static sites are free.
 4. Your site is live at `https://television-service-center.onrender.com` (or a similar address Render assigns).
-5. **Custom domain:** Settings → Custom Domains → add `televisionservicecenter.in` and `www.televisionservicecenter.in`,
+5. **Custom domain:** Settings → Custom Domains → add `televisionservicescenter.in` and `www.televisionservicescenter.in`,
    then create the DNS records Render shows you at your domain registrar. HTTPS certificates are issued automatically.
 
 What `render.yaml` configures:
@@ -212,7 +212,7 @@ What `render.yaml` configures:
 | Service | Static site, branch `main`, auto-deploy on every push |
 | Build / publish | `npm ci && npm run build` → `./dist` |
 | Node.js | 20 (`NODE_VERSION`, also `.node-version` and `engines` in `package.json`) |
-| Env vars | `VITE_SITE_URL=https://televisionservicecenter.in` |
+| Env vars | `VITE_SITE_URL=https://televisionservicescenter.in` |
 | Rewrites | `/book-service` → `/book-service/index.html`; any missing URL → `/404.html` |
 | Headers | 1-year immutable cache for `/assets/*`, 30-day cache for `/images/*`, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` |
 
@@ -222,7 +222,7 @@ Notes:
 - The catch-all shows the custom "page not found" page. That page carries a `noindex` tag, so search engines will not index missing URLs.
 - **Booking form endpoint:** when you have one, add `VITE_BOOKING_ENDPOINT` under the service's **Environment** tab, then
   click **Manual Deploy → Deploy latest commit**. Vite reads it at build time, so a rebuild is required.
-- If the site domain is not `televisionservicecenter.in`, change `VITE_SITE_URL` the same way.
+- If the site domain is not `televisionservicescenter.in`, change `VITE_SITE_URL` the same way.
 
 ### Other hosts
 
@@ -282,7 +282,7 @@ VITE_BOOKING_ENDPOINT=/mock-booking-endpoint npm run build && node scripts/e2e.m
    - doorstep-service coverage
    - supported brands
    - opening hours (the site currently shows the advertised "24/7" for enquiries only)
-4. **Domain:** set `VITE_SITE_URL` if it is not `https://televisionservicecenter.in`. After launch, submit `sitemap.xml` in Google Search Console.
+4. **Domain:** set `VITE_SITE_URL` if it is not `https://televisionservicescenter.in`. After launch, submit `sitemap.xml` in Google Search Console.
 5. **Photos:** replace the stock photos with real workshop photos when available (see `IMAGE_CREDITS.md`).
 
 ## Content integrity notes

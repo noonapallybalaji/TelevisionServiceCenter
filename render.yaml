@@ -20,7 +20,7 @@ services:
         value: "20"
       # Public URL for canonical links, Open Graph tags and sitemap.xml (no trailing slash).
       - key: VITE_SITE_URL
-        value: https://televisionservicecenter.in
+        value: https://televisionservicescenter.in
       # Optional: booking form endpoint (e.g. https://formspree.io/f/xxxx).
       # Not set here: add it in the Dashboard when you have one. Empty = WhatsApp hand-off.
 

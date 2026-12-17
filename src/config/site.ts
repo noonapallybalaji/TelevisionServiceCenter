@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'Television Service Center',
-  url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://televisionservicecenter.in',
+  url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://televisionservicescenter.in',
   phoneDisplay: '+91 70753 12340',
   phoneE164: '+917075312340',
   whatsappNumber: '917075312340',
