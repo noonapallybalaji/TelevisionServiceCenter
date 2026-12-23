@@ -104,7 +104,7 @@ is in [`src/lib/submitForm.ts`](src/lib/submitForm.ts).
 ### Option B: no endpoint configured (default)
 
 If `VITE_BOOKING_ENDPOINT` is empty, the form still validates every field. The submit button then reads
-**"Send Booking via WhatsApp"** and opens `https://wa.me/917075312340` with all booking details pre-filled and
+**"Send Booking via WhatsApp"** and opens `https://wa.me/917842329121` with all booking details pre-filled and
 URL-encoded. The page states clearly that the booking is **only received once the customer presses send** in
 WhatsApp, and that a photo can be attached in the chat. No data is sent anywhere by the website itself.
 
@@ -114,8 +114,8 @@ WhatsApp, and that a photo can be attached in the chat. No data is sent anywhere
 
 | Action | Link |
 |---|---|
-| Call | `tel:+917075312340` |
-| WhatsApp | `https://wa.me/917075312340?text=…` (pre-filled, URL-encoded message) |
+| Call | `tel:+917842329121` |
+| WhatsApp | `https://wa.me/917842329121?text=…` (pre-filled, URL-encoded message) |
 
 Where they appear:
 - **Header:** phone number and WhatsApp button on desktop; a call button on mobile.

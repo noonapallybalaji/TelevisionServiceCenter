@@ -123,8 +123,8 @@ for (const route of ROUTES) {
   }
   for (const l of info.links) if (l.startsWith('/')) internalLinks.add(l.split('#')[0]);
   for (const l of info.links) {
-    if (l.startsWith('tel:') && l !== 'tel:+917075312340') fail(`${route}: unexpected tel link ${l}`);
-    if (l.includes('wa.me') && !l.startsWith('https://wa.me/917075312340')) fail(`${route}: unexpected WhatsApp link ${l}`);
+    if (l.startsWith('tel:') && l !== 'tel:+917842329121') fail(`${route}: unexpected tel link ${l}`);
+    if (l.includes('wa.me') && !l.startsWith('https://wa.me/917842329121')) fail(`${route}: unexpected WhatsApp link ${l}`);
     if (l.startsWith('mailto:') && l !== 'mailto:televisionservicecenter19@gmail.com') fail(`${route}: unexpected mailto ${l}`);
     if (l === '#' || l === '' || l.startsWith('javascript:')) fail(`${route}: empty/placeholder link "${l}"`);
   }
@@ -213,7 +213,7 @@ console.log('\n3. Navigation & contact actions');
   else ok('mobile hamburger menu opens and client-side navigation updates title');
   if (await page.$('#mobile-menu')) fail('mobile menu did not close after navigation');
   const bar = await page.$$eval('div.fixed.bottom-0 a', (as) => as.map((a) => a.getAttribute('href')));
-  if (bar.length !== 1 || bar[0] !== 'tel:+917075312340') fail(`mobile contact bar should only have Call: ${bar.join(', ')}`);
+  if (bar.length !== 1 || bar[0] !== 'tel:+917842329121') fail(`mobile contact bar should only have Call: ${bar.join(', ')}`);
   else ok(`mobile bottom bar: ${bar.map((h) => h.split('?')[0]).join(' | ')}`);
 
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -223,7 +223,7 @@ console.log('\n3. Navigation & contact actions');
   await page.waitForURL('**/oled-tv-service.html');
   ok('desktop services dropdown navigates to /oled-tv-service.html');
   const floating = await page.$eval('a[aria-label^="Chat with Television Service Center"]', (a) => ({ href: a.href, visible: getComputedStyle(a).display !== 'none' }));
-  if (!floating.visible || !floating.href.startsWith('https://wa.me/917075312340?text=')) fail('floating WhatsApp button missing');
+  if (!floating.visible || !floating.href.startsWith('https://wa.me/917842329121?text=')) fail('floating WhatsApp button missing');
   else ok('floating WhatsApp button visible on desktop with prefilled text');
   const wa = new URL(floating.href);
   ok(`WhatsApp prefill decodes to: "${wa.searchParams.get('text')}"`);
@@ -318,8 +318,8 @@ console.log(`\n4. Booking form (${WITH_ENDPOINT ? 'external endpoint configured'
     const opened = await page.evaluate(() => window.__opened);
     const u = new URL(opened[0]);
     const text = u.searchParams.get('text') ?? '';
-    if (u.origin + u.pathname !== 'https://wa.me/917075312340' || !text.includes('Sony') || !text.includes('9876543210') || !text.includes('LED TV')) fail(`WhatsApp handoff URL wrong: ${opened[0]}`);
-    else ok('submit opens wa.me/917075312340 with URL-encoded booking details; page clearly says booking is not received until sent');
+    if (u.origin + u.pathname !== 'https://wa.me/917842329121' || !text.includes('Sony') || !text.includes('9876543210') || !text.includes('LED TV')) fail(`WhatsApp handoff URL wrong: ${opened[0]}`);
+    else ok('submit opens wa.me/917842329121 with URL-encoded booking details; page clearly says booking is not received until sent');
     const success = await page.$('text=Booking request received');
     if (success) fail('fake success shown without endpoint');
     else ok('no success message shown when no booking service is configured');
@@ -381,7 +381,7 @@ console.log('\n5. Contact form');
   if (!WITH_ENDPOINT) {
     await page.click('form button[type="submit"]');
     const opened = await page.evaluate(() => window.__opened);
-    if (!opened[0]?.startsWith('https://wa.me/917075312340?text=')) fail('contact WhatsApp handoff failed');
+    if (!opened[0]?.startsWith('https://wa.me/917842329121?text=')) fail('contact WhatsApp handoff failed');
     else ok('contact form hands off to WhatsApp with prefilled message');
   } else {
     await page.route((u) => u.pathname === '/mock-booking-endpoint', (r) => r.fulfill({ status: 200, body: '{}' }));

@@ -83,13 +83,13 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'How do I book an LED TV repair?',
-        a: 'Call or WhatsApp us on +91 70753 12340, or use the online booking form. Sharing a photo of the problem helps us understand it faster.',
+        a: 'Call or WhatsApp us on +91 78423 29121, or use the online booking form. Sharing a photo of the problem helps us understand it faster.',
       },
     ],
     related: ['lcd', 'smart', '4k'],
     metaTitle: 'LED TV Repair in Hyderabad | Television Service Center',
     metaDescription:
-      'LED TV repair in Hyderabad for no picture, backlight faults, power problems, screen lines and sound issues. Call or WhatsApp +91 70753 12340 to book an inspection.',
+      'LED TV repair in Hyderabad for no picture, backlight faults, power problems, screen lines and sound issues. Call or WhatsApp +91 78423 29121 to book an inspection.',
   },
   {
     id: 'lcd',
@@ -143,7 +143,7 @@ export const SERVICES: Service[] = [
     related: ['led', 'plasma', '4k'],
     metaTitle: 'LCD TV Repair Services | Television Service Center, Hyderabad',
     metaDescription:
-      'LCD TV repair for flickering, faded pictures, screen lines, inverter and power faults. Diagnosis and estimate before repair. Call +91 70753 12340.',
+      'LCD TV repair for flickering, faded pictures, screen lines, inverter and power faults. Diagnosis and estimate before repair. Call +91 78423 29121.',
   },
   {
     id: 'smart',
@@ -197,7 +197,7 @@ export const SERVICES: Service[] = [
     related: ['android', '4k', 'led'],
     metaTitle: 'Smart TV Repair Services | Television Service Center',
     metaDescription:
-      'Smart TV repair for Wi-Fi problems, freezing, boot loops, app crashes, picture and sound faults. Book online or call +91 70753 12340.',
+      'Smart TV repair for Wi-Fi problems, freezing, boot loops, app crashes, picture and sound faults. Book online or call +91 78423 29121.',
   },
   {
     id: 'android',
@@ -252,7 +252,7 @@ export const SERVICES: Service[] = [
     related: ['smart', 'qled', '4k'],
     metaTitle: 'Android TV Repair Services | Television Service Center',
     metaDescription:
-      'Android and Google TV repair for slow performance, app crashes, failed updates, boot loops and hardware faults. Call or WhatsApp +91 70753 12340.',
+      'Android and Google TV repair for slow performance, app crashes, failed updates, boot loops and hardware faults. Call or WhatsApp +91 78423 29121.',
   },
   {
     id: '4k',
@@ -306,7 +306,7 @@ export const SERVICES: Service[] = [
     related: ['led', 'oled', 'qled'],
     metaTitle: '4K TV Repair | Ultra HD TV Service | Television Service Center',
     metaDescription:
-      '4K Ultra HD TV repair for HDMI no-signal, lines, HDR picture issues, backlight and power faults. Diagnosis and estimate first. Call +91 70753 12340.',
+      '4K Ultra HD TV repair for HDMI no-signal, lines, HDR picture issues, backlight and power faults. Diagnosis and estimate first. Call +91 78423 29121.',
   },
   {
     id: 'oled',
@@ -360,7 +360,7 @@ export const SERVICES: Service[] = [
     related: ['qled', '4k', 'smart'],
     metaTitle: 'OLED TV Repair Services | Television Service Center',
     metaDescription:
-      'OLED TV repair for image retention, flickering, colour tint, lines and power faults. Careful diagnosis and clear estimates. Call +91 70753 12340.',
+      'OLED TV repair for image retention, flickering, colour tint, lines and power faults. Careful diagnosis and clear estimates. Call +91 78423 29121.',
   },
   {
     id: 'qled',
@@ -414,7 +414,7 @@ export const SERVICES: Service[] = [
     related: ['led', 'oled', 'android'],
     metaTitle: 'QLED TV Repair Services | Television Service Center',
     metaDescription:
-      'QLED TV repair for dark zones, local dimming faults, no picture, software glitches and colour issues. Call or WhatsApp +91 70753 12340.',
+      'QLED TV repair for dark zones, local dimming faults, no picture, software glitches and colour issues. Call or WhatsApp +91 78423 29121.',
   },
   {
     id: 'plasma',
@@ -468,7 +468,7 @@ export const SERVICES: Service[] = [
     related: ['lcd', 'led', 'oled'],
     metaTitle: 'Plasma TV Repair Services | Television Service Center',
     metaDescription:
-      'Plasma TV repair assessment for clicking with no picture, blinking standby lights, board faults and burn-in. Honest repair advice. Call +91 70753 12340.',
+      'Plasma TV repair assessment for clicking with no picture, blinking standby lights, board faults and burn-in. Honest repair advice. Call +91 78423 29121.',
   },
 ];
 

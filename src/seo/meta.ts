@@ -84,7 +84,7 @@ export const PAGES: PageMeta[] = [
     path: '/',
     title: 'TV Repair in Hyderabad | LED, LCD, Smart & OLED TV Repair | Television Service Center',
     description:
-      'Complete doorstep TV repair in Hyderabad for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs. Call or WhatsApp +91 70753 12340 or book a service online.',
+      'Complete doorstep TV repair in Hyderabad for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs. Call or WhatsApp +91 78423 29121 or book a service online.',
     jsonLd: [localBusinessLd(), faqLd(HOME_FAQS)],
     sitemap: { priority: 1.0, changefreq: 'monthly' },
   },
@@ -108,7 +108,7 @@ export const PAGES: PageMeta[] = [
     path: '/contact.html',
     title: 'Contact Us | Television Service Center, Hyderabad',
     description:
-      'Contact Television Service Center by phone or WhatsApp on +91 70753 12340, by email, or send an enquiry online. Based in Hyderabad, Telangana.',
+      'Contact Television Service Center by phone or WhatsApp on +91 78423 29121, by email, or send an enquiry online. Based in Hyderabad, Telangana.',
     jsonLd: [breadcrumbLd([HOME, { name: 'Contact Us', path: '/contact.html' }])],
     sitemap: { priority: 0.8, changefreq: 'yearly' },
   },

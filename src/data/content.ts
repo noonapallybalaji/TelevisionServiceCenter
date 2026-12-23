@@ -154,7 +154,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: 'How can I book a repair?',
-    a: 'You can fill in the online booking form, call us on +91 70753 12340, or send a WhatsApp message to the same number. Our team will contact you to discuss the problem and arrange the next step.',
+    a: 'You can fill in the online booking form, call us on +91 78423 29121, or send a WhatsApp message to the same number. Our team will contact you to discuss the problem and arrange the next step.',
   },
   {
     q: 'Do you provide doorstep service?',

@@ -5,9 +5,9 @@
 export const SITE = {
   name: 'Television Service Center',
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://televisionservicescenter.in',
-  phoneDisplay: '+91 70753 12340',
-  phoneE164: '+917075312340',
-  whatsappNumber: '917075312340',
+  phoneDisplay: '+91 78423 29121',
+  phoneE164: '+917842329121',
+  whatsappNumber: '917842329121',
   email: 'televisionservicecenter19@gmail.com',
   locality: 'Hyderabad',
   region: 'Telangana',
