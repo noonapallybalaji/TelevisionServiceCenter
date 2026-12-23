@@ -9,7 +9,7 @@ export const SITE = {
   phoneE164: '+917075312340',
   whatsappNumber: '917075312340',
   email: 'televisionservicecenter19@gmail.com',
-  locality: 'Secunderabad',
+  locality: 'Hyderabad',
   region: 'Telangana',
   country: 'India',
   countryCode: 'IN',

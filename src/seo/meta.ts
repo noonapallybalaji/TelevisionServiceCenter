@@ -39,7 +39,7 @@ export function localBusinessLd(): Record<string, unknown> {
       addressRegion: SITE.region,
       addressCountry: SITE.countryCode,
     },
-    description: 'TV repair services for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs in Secunderabad, Telangana.',
+    description: 'TV repair services for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs in Hyderabad, Telangana.',
     makesOffer: SERVICES.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, url: abs(s.path) },
@@ -82,17 +82,17 @@ const SERVICES_CRUMB = { name: 'Services', path: '/serives.html' };
 export const PAGES: PageMeta[] = [
   {
     path: '/',
-    title: 'TV Repair in Secunderabad | LED, LCD, Smart & OLED TV Repair | Television Service Center',
+    title: 'TV Repair in Hyderabad | LED, LCD, Smart & OLED TV Repair | Television Service Center',
     description:
-      'Professional TV repair in Secunderabad for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs. Call or WhatsApp +91 70753 12340 or book a service online.',
+      'Complete doorstep TV repair in Hyderabad for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs. Call or WhatsApp +91 70753 12340 or book a service online.',
     jsonLd: [localBusinessLd(), faqLd(HOME_FAQS)],
     sitemap: { priority: 1.0, changefreq: 'monthly' },
   },
   {
     path: '/about.html',
-    title: 'About Us | Television Service Center, Secunderabad',
+    title: 'About Us | Television Service Center, Hyderabad',
     description:
-      'Learn about Television Service Center in Secunderabad: our approach to TV repair, from careful diagnosis and clear estimates to repair and testing.',
+      'Learn about Television Service Center in Hyderabad: our approach to TV repair, from careful diagnosis and clear estimates to repair and testing.',
     jsonLd: [breadcrumbLd([HOME, { name: 'About Us', path: '/about.html' }])],
     sitemap: { priority: 0.7, changefreq: 'yearly' },
   },
@@ -100,15 +100,15 @@ export const PAGES: PageMeta[] = [
     path: '/serives.html',
     title: 'TV Repair Services | LED, LCD, Smart, 4K, OLED & QLED | Television Service Center',
     description:
-      'Explore our TV repair services for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs. Find common problems and book a repair in Secunderabad.',
+      'Explore our TV repair services for LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma TVs. Find common problems and book a repair in Hyderabad.',
     jsonLd: [breadcrumbLd([HOME, SERVICES_CRUMB])],
     sitemap: { priority: 0.9, changefreq: 'monthly' },
   },
   {
     path: '/contact.html',
-    title: 'Contact Us | Television Service Center, Secunderabad',
+    title: 'Contact Us | Television Service Center, Hyderabad',
     description:
-      'Contact Television Service Center by phone or WhatsApp on +91 70753 12340, by email, or send an enquiry online. Based in Secunderabad, Telangana.',
+      'Contact Television Service Center by phone or WhatsApp on +91 70753 12340, by email, or send an enquiry online. Based in Hyderabad, Telangana.',
     jsonLd: [breadcrumbLd([HOME, { name: 'Contact Us', path: '/contact.html' }])],
     sitemap: { priority: 0.8, changefreq: 'yearly' },
   },
@@ -123,7 +123,7 @@ export const PAGES: PageMeta[] = [
   {
     path: '/terms.html',
     title: 'Terms and Conditions | Television Service Center',
-    description: 'Terms and conditions for TV repair services provided by Television Service Center, Secunderabad.',
+    description: 'Terms and conditions for TV repair services provided by Television Service Center, Hyderabad.',
     jsonLd: [breadcrumbLd([HOME, { name: 'Terms and Conditions', path: '/terms.html' }])],
     sitemap: { priority: 0.3, changefreq: 'yearly' },
   },

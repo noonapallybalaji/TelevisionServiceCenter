@@ -89,7 +89,7 @@ export const PROBLEM_OPTIONS = [
 export const HIGHLIGHTS: { title: string; description: string; icon: IconName }[] = [
   { title: 'Expert TV Repair', description: 'Fault diagnosis before any repair work.', icon: 'wrench' },
   { title: 'Multiple TV Types', description: 'LED, LCD, Smart, Android, 4K, OLED, QLED and Plasma.', icon: 'layers' },
-  { title: 'Convenient Enquiry', description: 'Call, WhatsApp or book online.', icon: 'message' },
+  { title: 'Complete Doorstep Service', description: 'We come to your home across Hyderabad.', icon: 'home' },
   { title: 'Customer Support', description: 'Clear updates from enquiry to handover.', icon: 'headset' },
 ];
 
@@ -158,7 +158,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: 'Do you provide doorstep service?',
-    a: 'Whether an at-home visit is possible depends on your location and the type of problem. Please call or WhatsApp us with your locality and TV details, and we will confirm what is available.',
+    a: 'Yes. We provide complete doorstep TV repair service across Hyderabad. Call us with your locality and TV details, and we will arrange a technician visit.',
   },
   {
     q: 'How are repair charges determined?',

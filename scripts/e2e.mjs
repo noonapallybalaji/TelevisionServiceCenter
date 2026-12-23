@@ -213,7 +213,7 @@ console.log('\n3. Navigation & contact actions');
   else ok('mobile hamburger menu opens and client-side navigation updates title');
   if (await page.$('#mobile-menu')) fail('mobile menu did not close after navigation');
   const bar = await page.$$eval('div.fixed.bottom-0 a', (as) => as.map((a) => a.getAttribute('href')));
-  if (!bar.includes('tel:+917075312340') || !bar.some((h) => h.startsWith('https://wa.me/917075312340'))) fail('mobile contact bar missing call/WhatsApp');
+  if (bar.length !== 1 || bar[0] !== 'tel:+917075312340') fail(`mobile contact bar should only have Call: ${bar.join(', ')}`);
   else ok(`mobile bottom bar: ${bar.map((h) => h.split('?')[0]).join(' | ')}`);
 
   await page.setViewportSize({ width: 1440, height: 900 });

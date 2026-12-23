@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Icon, type IconName } from './Icon';
 import { ArrowLink, ButtonLink, Container, IconBadge, Picture } from './ui';
 import { SITE, LINKS } from '../config/site';
@@ -57,34 +57,18 @@ export function FloatingWhatsApp() {
 }
 
 export function MobileContactBar() {
-  const { pathname } = useLocation();
-  const onBooking = pathname.startsWith('/book-service');
   return (
     <div
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-3 pt-2 backdrop-blur md:hidden"
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
     >
-      <div className={`grid gap-2 ${onBooking ? 'grid-cols-2' : 'grid-cols-3'}`}>
-        <a href={LINKS.tel} className="flex h-12 flex-col items-center justify-center rounded-xl bg-surface text-navy">
-          <Icon name="phone" size={18} />
-          <span className="text-[0.7rem] font-bold">Call</span>
-        </a>
-        <a
-          href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-12 flex-col items-center justify-center rounded-xl bg-success text-white"
-        >
-          <Icon name="whatsapp" size={18} />
-          <span className="text-[0.7rem] font-bold">WhatsApp</span>
-        </a>
-        {!onBooking && (
-          <Link to="/book-service" className="flex h-12 flex-col items-center justify-center rounded-xl bg-brand text-white">
-            <Icon name="calendar" size={18} />
-            <span className="text-[0.7rem] font-bold">Book</span>
-          </Link>
-        )}
-      </div>
+      <a
+        href={LINKS.tel}
+        className="flex h-12 items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold uppercase tracking-[0.06em] text-white"
+      >
+        <Icon name="phone" size={18} />
+        Call Now: {SITE.phoneDisplay}
+      </a>
     </div>
   );
 }

@@ -45,7 +45,7 @@ export const SERVICES: Service[] = [
     image: 'led-tv-living-room',
     imageAlt: 'LED TV on a media unit in a living room',
     cardText: 'Diagnosis and repair for LED-backlit TVs: no picture, dim screens, power faults and sound problems.',
-    heroTitle: 'LED TV Repair in Secunderabad',
+    heroTitle: 'LED TV Repair in Hyderabad',
     heroText:
       'Dark screen, flickering picture or a TV that will not power on? We inspect LED TVs, find the cause and explain the repair before any work begins.',
     intro: [
@@ -87,9 +87,9 @@ export const SERVICES: Service[] = [
       },
     ],
     related: ['lcd', 'smart', '4k'],
-    metaTitle: 'LED TV Repair in Secunderabad | Television Service Center',
+    metaTitle: 'LED TV Repair in Hyderabad | Television Service Center',
     metaDescription:
-      'LED TV repair in Secunderabad for no picture, backlight faults, power problems, screen lines and sound issues. Call or WhatsApp +91 70753 12340 to book an inspection.',
+      'LED TV repair in Hyderabad for no picture, backlight faults, power problems, screen lines and sound issues. Call or WhatsApp +91 70753 12340 to book an inspection.',
   },
   {
     id: 'lcd',
@@ -141,7 +141,7 @@ export const SERVICES: Service[] = [
       },
     ],
     related: ['led', 'plasma', '4k'],
-    metaTitle: 'LCD TV Repair Services | Television Service Center, Secunderabad',
+    metaTitle: 'LCD TV Repair Services | Television Service Center, Hyderabad',
     metaDescription:
       'LCD TV repair for flickering, faded pictures, screen lines, inverter and power faults. Diagnosis and estimate before repair. Call +91 70753 12340.',
   },

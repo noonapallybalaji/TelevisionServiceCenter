@@ -1,6 +1,6 @@
 # Television Service Center: Website
 
-The redesigned website for **Television Service Center**, Secunderabad. It is a fast, mobile-first **static
+The redesigned website for **Television Service Center**, Hyderabad. It is a fast, mobile-first **static
 website**. Every page is prerendered to real HTML at its original public URL, so it can be hosted on any
 static host without a server or database.
 
@@ -131,7 +131,7 @@ To change the number or email, edit [`src/config/site.ts`](src/config/site.ts) a
 
 - Each page has its own `<title>`, meta description, canonical URL, Open Graph and Twitter tags, all present in the prerendered HTML.
 - **Structured data (JSON-LD):**
-  - Home: `LocalBusiness`, using only verified details: name, phone, email, Secunderabad/Telangana/IN. No street address, hours, ratings or prices.
+  - Home: `LocalBusiness`, using only verified details: name, phone, email, Hyderabad/Telangana/IN. No street address, hours, ratings or prices.
   - Service pages: `Service`, `BreadcrumbList` and `FAQPage`.
   - Other pages: `BreadcrumbList`.
 - `sitemap.xml` (15 URLs) and `robots.txt` are generated on each build.
@@ -295,5 +295,5 @@ To keep the site trustworthy, the redesign removed the following unverified item
 - warranty and satisfaction guarantees
 - the `[X]` and `[insert payment methods]` placeholders and the stray "SS LED TV Service Center" name in the terms
 
-Spelling was also corrected, for example "Secundrabad" became "Secunderabad". The advertised 24/7 availability is
+Spelling was also corrected, for example "Secundrabad" became "Hyderabad". The advertised 24/7 availability is
 presented only as availability for enquiries, with appointment times confirmed by the team.

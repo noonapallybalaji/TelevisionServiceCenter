@@ -22,25 +22,19 @@ function Hero() {
           Your TV Deserves Expert&nbsp;Care.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
-          Professional TV repair solutions for LED, LCD, OLED, QLED and Smart TVs.
+          Complete doorstep TV repair service across Hyderabad for LED, LCD, OLED, QLED and Smart TVs.
         </p>
-        <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+        <div className="mt-9 flex w-full justify-center sm:w-auto">
           <a
             href={LINKS.tel}
-            className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-brand shadow-float transition hover:bg-brand-50"
+            className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand px-8 text-base font-bold text-white shadow-float transition hover:bg-brand-700 sm:w-auto"
           >
-            <Icon name="phone" size={18} />
+            <Icon name="phone" size={20} />
             Call Now: {SITE.phoneDisplay}
           </a>
-          <ButtonLink href="/book-service" size="lg" icon="calendar" className="!rounded-full">
-            Book a Service
-          </ButtonLink>
-          <ButtonLink href={whatsappLink()} size="lg" variant="whatsapp" icon="whatsapp" className="!rounded-full">
-            WhatsApp Us
-          </ButtonLink>
         </div>
         <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-white/85">
-          {['Diagnosis before repair', 'Estimate & approval first', 'Tested before handover'].map((t) => (
+          {['Complete doorstep service', 'Estimate & approval first', 'Tested before handover'].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <Icon name="checkCircle" size={17} className="text-success" />
               {t}
